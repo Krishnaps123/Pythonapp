@@ -22,7 +22,7 @@ except FileNotFoundError:
     st.stop()
 
 # Load the trained model
-model_path = os.path.join("model", "iris.pkl")
+model_path = os.path.join("iris.pkl")
 try:
     with open(model_path, "rb") as f:
         lr_model = pickle.load(f)
@@ -42,3 +42,4 @@ if st.button("Predict"):
     input_data = np.array([[sl, sw, pl, pw]])
     prediction = lr_model.predict(input_data)
     st.success(f"The flower is predicted to be: **{prediction[0]}**")
+
